@@ -80,7 +80,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 .p-baj{grid-area:baj;margin-top:22px;font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:var(--medio);max-width:36ch}
 .p-acc{grid-area:acc;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
 .p-cel{grid-area:cel;align-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;--sep:28px}
-.p-ejn{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 12px;margin-bottom:18px}
+.p-ejn{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:18px;width:0;min-width:100%;text-align:center}
 .p-ejn b{white-space:nowrap;font-size:clamp(20px,1.7vw,26px);font-weight:700;font-variation-settings:"wdth" 118;letter-spacing:-.015em}
 .p-ejn span{font-size:15px;color:var(--medio);font-variant-numeric:tabular-nums;white-space:nowrap}
 .p-marco{position:relative}
@@ -88,7 +88,7 @@ a{color:inherit}button{font:inherit;color:inherit}
 .tel-esc{position:absolute;left:0;top:0;width:316px;height:626px;transform-origin:0 0;transform:scale(var(--s,1))}
 .flecha{position:absolute;top:50%;margin-top:-26px;z-index:3;width:52px;height:52px;border-radius:50%;border:1px solid #3A3A40;background:rgba(255,255,255,.03);color:#F2F2F2;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
 .flecha svg{width:20px;height:20px}
-.flecha.ant{left:calc(-52px - var(--sep))}.flecha.sig{right:calc(-52px - var(--sep))}.flecha.sig svg{transform:scaleX(-1)}
+.p-marco{padding:0 calc(52px + var(--sep))}.flecha.ant{left:0}.flecha.sig{right:0}.flecha.sig svg{transform:scaleX(-1)}
 .flecha:hover{background:#F2F2F2;color:#050506;border-color:#F2F2F2}
 .flecha:active{transform:scale(.94)}
 .p-cel.cambia .p-ejn,.p-cel.cambia .q{animation:cambia .55s cubic-bezier(.2,.7,.2,1)}
@@ -314,7 +314,6 @@ a{color:inherit}button{font:inherit;color:inherit}
 .mt-horario{margin:0 14px 12px;background:#FFFFFF;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:#55606E}
 .mt-horario b{font-size:12px;color:#0F2238}
 .mt-boton.mt-ancho{margin:0 14px 16px;text-align:center;display:block}
-.ejemplo.activo .mt-cuerpo{animation:desplazar 9s cubic-bezier(.5,0,.3,1) infinite}
 .ejemplo.activo .mt-pin{animation:pin 1.6s ease-in-out infinite}
 @keyframes desplazar{0%,18%{transform:none}45%,68%{transform:translateY(calc(-1 * var(--d,120px)))}92%,100%{transform:none}}
 @keyframes pin{50%{margin-top:-7px}}
@@ -326,7 +325,8 @@ a{color:inherit}button{font:inherit;color:inherit}
 .mg-boton{transition:transform .2s,opacity .2s}
 .mg-boton.cargando{opacity:.75;transform:scale(.98)}
 .mg-ok{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.mg-ok.oculto{transform:translateY(140%);opacity:0}
+.mg-ok.oculto{transform:translateY(140%);opacity:0}.mt-boton{transition:transform .2s}.mt-boton.pulso{transform:scale(.96)}
+
 
 /* ---------- Secciones ---------- */
 .seccion{padding:clamp(100px,15vh,170px) var(--g);border-top:1px solid var(--linea)}
@@ -442,9 +442,10 @@ a{color:inherit}button{font:inherit;color:inherit}
   .p-cel{--anc:min(76vw,340px);margin-top:20px}
   .ancla-hero{width:var(--anc);height:auto}
   .flecha{width:44px;height:44px;margin-top:-22px;background:rgba(5,5,6,.72);border-color:#4A4A50}
+  .p-marco{padding:0}
   .flecha.ant{left:-22px}.flecha.sig{right:-22px}
   .p-ejn{margin-bottom:14px}
-  .p-ejn b{font-size:19px}
+  .p-ejn b{font-size:19px;white-space:normal;text-wrap:balance;max-width:100%}
   .q{font-size:14.5px}
   .p-acc{margin-top:18px;justify-content:center}
   .p-baj{margin-top:28px;font-size:16px;text-align:center;margin-inline:auto}
@@ -562,21 +563,13 @@ a{color:inherit}button{font:inherit;color:inherit}
             <div class="estado"><span>10:30</span><span class="isla"></span><span class="bateria"></span></div>
             <div class="mt-nav"><b>TALLER PISTÓN</b><span class="mt-menu"><i></i><i></i><i></i></span></div>
             <div class="mt-vista"><div class="mt-cuerpo">
-              <div class="mt-portada"><small>Mecánica general · Luque</small><h4>Tu auto, en manos de confianza.</h4><span class="mt-boton">Pedir turno por WhatsApp</span>
+              <div class="mt-portada"><small>Mecánica general · Luque</small><h4>Tu auto, en manos de confianza.</h4><span class="mt-boton js-wa">Pedir turno por WhatsApp</span>
                 <span class="mt-sellos"><span>Garantía escrita</span><span>Presupuesto sin costo</span></span></div>
-              <div class="mt-turnos"><b>Reservá tu turno <span>Noviembre</span></b>
-                <div class="mt-dias"><span class="on"><small>Lun</small>10</span><span class="js-dia"><small>Mar</small>11</span><span><small>Mié</small>12</span><span><small>Jue</small>13</span><span><small>Vie</small>14</span></div>
-                <div class="mt-filas">
-                <div class="mt-fila"><em>09:30</em><span>Frenos</span><i>Ocupado</i></div>
-                <div class="mt-fila js-fila"><em>11:00</em><span>Diagnóstico</span><i class="libre js-pill">Libre</i></div>
-                <div class="mt-fila"><em>14:30</em><span>Tren delantero</span><i class="libre">Libre</i></div>
-                </div>
-              </div>
               <ul class="mt-serv"><li>Cambio de aceite y filtros</li><li>Frenos y embrague</li><li>Tren delantero</li><li>Diagnóstico por computadora</li></ul>
               <div class="mt-mapa"><span class="mt-pin"></span><span class="mt-dir"><b>Cómo llegar</b>Lunes a sábado · 7:30 a 18:00</span></div>
               <div class="mt-horario"><b>Horario</b><span>Lunes a viernes · 7:30 a 18:00</span><span>Sábados · 7:30 a 12:00</span></div>
             </div></div>
-            <div class="mt-ok oculto"><i></i><span>Turno confirmado: martes 11 a las 11:00.</span></div>
+            <div class="mc-wa mt-wa"><div class="mc-wa-cab"><b>Taller Pistón</b><small>WhatsApp</small></div><div class="mc-wa-msg"><span>Hola, quiero un turno para un diagnóstico.</span><span>¿Tienen lugar el martes a la mañana?</span><span class="mc-wa-hora">10:31<i>✓✓</i></span></div></div>
             <span class="toque"></span>
           </div></div><div class="ejemplo activo"><div class="pantalla m-gym">
             <div class="estado"><span>10:30</span><span class="isla"></span><span class="bateria"></span></div>
@@ -594,7 +587,7 @@ a{color:inherit}button{font:inherit;color:inherit}
       <button class="flecha sig" type="button" aria-label="Ejemplo siguiente"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="puntos" role="group" aria-label="Elegir ejemplo">
-        <button type="button" aria-label="Tienda online" aria-current="true"></button><button type="button" aria-label="Catálogo con pedidos"></button><button type="button" aria-label="Página de presentación"></button><button type="button" aria-label="Registro de clientes"></button>
+        <button type="button" aria-label="Tienda online" aria-current="true"></button><button type="button" aria-label="Catálogo con pedidos por WhatsApp"></button><button type="button" aria-label="Página de presentación"></button><button type="button" aria-label="Inscripción online"></button>
       </div>
     <p class="q" id="q" aria-live="polite"><b>Tienda Yvoty:</b> una clienta compra un vestido y paga por transferencia.</p>
   </div>
@@ -610,13 +603,13 @@ a{color:inherit}button{font:inherit;color:inherit}
     <ul class="precios">
       <li>
         <div class="p-nom"><h3>Tienda online</h3><p>Para muchos productos, con talles, colores y stock.</p></div>
-        <ul class="p-inc"><li>Tienda, categorías, variantes y precios configurados.</li><li>Hasta 50 productos cargados para empezar.</li><li>Pagos y entregas como ya trabajás: transferencia, efectivo o delivery.</li><li>Una hora de capacitación, por si querés manejarla vos.</li></ul>
+        <ul class="p-inc"><li>Tienda, categorías, variantes y precios configurados.</li><li>Hasta 50 productos cargados para empezar.</li><li>Pagos y entregas como ya trabajás: transferencia, efectivo o delivery.</li><li>Opcional: cobro con tarjeta y QR en la misma página, con costo extra. La cuenta de cobro queda a nombre de tu negocio.</li><li>Una hora de capacitación, por si querés manejarla vos.</li></ul>
         <div class="p-pre"><span class="desde">desde Gs.</span><strong>3.000.000</strong><span class="plazo">15 a 25 días hábiles</span><a class="enlace" href="https://wa.me/595987622694?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20una%20tienda%20online." target="_blank" rel="noopener">Pedir presupuesto</a></div>
       </li>
       <li>
-        <div class="p-nom"><h3>Catálogo con pedidos</h3><p>Para vender tus productos por WhatsApp, sin cobrar en línea.</p></div>
+        <div class="p-nom"><h3>Catálogo con pedidos por WhatsApp</h3><p>Para que te pidan desde el catálogo y el pedido te llegue escrito.</p></div>
         <ul class="p-inc"><li>Todo lo de la página de presentación.</li><li>Hasta 50 productos con foto, precio, descripción y categoría.</li><li>Un botón para pedir cada producto, con el pedido ya escrito.</li><li>Más productos, con un costo extra.</li></ul>
-        <div class="p-pre"><span class="desde">desde Gs.</span><strong>2.000.000</strong><span class="plazo">10 a 15 días hábiles</span><a class="enlace" href="https://wa.me/595987622694?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20cat%C3%A1logo%20con%20pedidos." target="_blank" rel="noopener">Pedir presupuesto</a></div>
+        <div class="p-pre"><span class="desde">desde Gs.</span><strong>2.000.000</strong><span class="plazo">10 a 15 días hábiles</span><a class="enlace" href="https://wa.me/595987622694?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20cat%C3%A1logo%20con%20pedidos%20por%20WhatsApp." target="_blank" rel="noopener">Pedir presupuesto</a></div>
       </li>
       <li>
         <div class="p-nom"><h3>Página de presentación</h3><p>Para que te encuentren en Google y te escriban.</p></div>
@@ -624,9 +617,9 @@ a{color:inherit}button{font:inherit;color:inherit}
         <div class="p-pre"><span class="desde">desde Gs.</span><strong>1.200.000</strong><span class="plazo">7 a 10 días hábiles</span><a class="enlace" href="https://wa.me/595987622694?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20una%20p%C3%A1gina%20de%20presentaci%C3%B3n." target="_blank" rel="noopener">Pedir presupuesto</a></div>
       </li>
       <li>
-        <div class="p-nom"><h3>Registro de clientes</h3><p>Para gimnasios, academias, consultorios o programas de puntos.</p></div>
+        <div class="p-nom"><h3>Inscripción online</h3><p>Para gimnasios, academias, cursos o programas de puntos.</p></div>
         <ul class="p-inc"><li>Un formulario para que tus clientes se inscriban desde el celular.</li><li>Los datos quedan ordenados en una planilla o en tu sistema.</li><li>Un mensaje de confirmación para cada cliente.</li></ul>
-        <div class="p-pre"><span class="desde">desde Gs.</span><strong>800.000</strong><span class="plazo">7 a 15 días hábiles</span><a class="enlace" href="https://wa.me/595987622694?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20registro%20de%20clientes." target="_blank" rel="noopener">Pedir presupuesto</a></div>
+        <div class="p-pre"><span class="desde">desde Gs.</span><strong>800.000</strong><span class="plazo">7 a 15 días hábiles</span><a class="enlace" href="https://wa.me/595987622694?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20una%20inscripci%C3%B3n%20online." target="_blank" rel="noopener">Pedir presupuesto</a></div>
       </li>
     </ul>
     </div>
@@ -759,20 +752,18 @@ function decir(){}
     [3200,function(){wa.classList.remove('ver')}],
     [3000,function(){}]]}
 
-  var tal=document.querySelector('.m-taller'),vista=tal.querySelector('.mt-vista'),cuerpo=tal.querySelector('.mt-cuerpo'),fila=tal.querySelector('.js-fila'),pill=tal.querySelector('.js-pill'),mtok=tal.querySelector('.mt-ok');
-  var dias=[].slice.call(tal.querySelectorAll('.mt-dias span')),dia=tal.querySelector('.js-dia'),filas=tal.querySelector('.mt-filas');
-  function marcarDia(d){dias.forEach(function(x){x.classList.toggle('on',x===d)})}
+  var tal=document.querySelector('.m-taller'),vista=tal.querySelector('.mt-vista'),cuerpo=tal.querySelector('.mt-cuerpo'),btnWa=tal.querySelector('.js-wa'),twa=tal.querySelector('.mt-wa'),serv=tal.querySelector('.mt-serv');
   function bajar(px){cuerpo.style.transform=px?'translateY('+(-px)+'px)':''}
   function fondo(){var u=cuerpo.lastElementChild;return Math.max(0,u.offsetTop+u.offsetHeight+16-vista.clientHeight)}
   function pasosTaller(){return [
-    [950,function(){fila.classList.remove('marcada');pill.textContent='Libre';pill.className='libre js-pill';mtok.classList.add('oculto');marcarDia(dias[0]);bajar(0)}],
-    [700,function(){tocar(tal,dia);marcarDia(dia);filas.classList.add('cambia')}],
-    [260,function(){filas.classList.remove('cambia')}],
-    [900,function(){tocar(tal,pill);fila.classList.add('marcada');pill.textContent='Reservado';pill.className='tomado js-pill'}],
-    [500,function(){mtok.classList.remove('oculto');decir('turno')}],
-    [2700,function(){mtok.classList.add('oculto');bajar(fondo())}],
-    [2300,function(){bajar(0)}],
-    [2600,function(){}]]}
+    [950,function(){twa.classList.remove('ver');bajar(0)}],
+    [700,function(){bajar(Math.min(serv.offsetTop-8,fondo()))}],
+    [2000,function(){bajar(fondo())}],
+    [2400,function(){bajar(0)}],
+    [1500,function(){tocar(tal,btnWa);salto(btnWa,'pulso')}],
+    [450,function(){twa.classList.add('ver');decir('turno')}],
+    [3400,function(){twa.classList.remove('ver')}],
+    [2400,function(){}]]}
 
   var gym=document.querySelector('.m-gym'),campos=[].slice.call(gym.querySelectorAll('.mg-campo')),valores=campos.map(function(c){return c.querySelector('span')}),textos=valores.map(function(v){return v.textContent});
   var planes=gym.querySelectorAll('.mg-plan span'),inscribir=gym.querySelector('.mg-boton'),ok=gym.querySelector('.mg-ok');
@@ -794,9 +785,9 @@ tocar=function(pan,el){var t=pan.querySelector('.toque');if(!t||!el)return;var x
   t.style.left=(x+el.offsetWidth/2)+'px';t.style.top=(y+el.offsetHeight/2)+'px';t.classList.remove('va');void t.offsetWidth;t.classList.add('va')};
 window.__ej=(function(){
   var D=[['Tienda online','desde Gs. 3.000.000','Tienda Yvoty','una clienta compra un vestido y paga por transferencia.'],
-         ['Catálogo con pedidos','desde Gs. 2.000.000','Chipería Kokue','el pedido llega escrito al WhatsApp del local.'],
-         ['Página de presentación','desde Gs. 1.200.000','Taller Pistón','el cliente reserva su turno sin llamar.'],
-         ['Registro de clientes','desde Gs. 800.000','Gimnasio Pyahu','un socio nuevo se inscribe desde el celular.']];
+         ['Catálogo con pedidos por WhatsApp','desde Gs. 2.000.000','Chipería Kokue','el pedido llega escrito al WhatsApp del local.'],
+         ['Página de presentación','desde Gs. 1.200.000','Taller Pistón','el cliente ve los servicios y el horario, y pide turno por WhatsApp.'],
+         ['Inscripción online','desde Gs. 800.000','Gimnasio Pyahu','un socio nuevo se inscribe desde el celular.']];
   var act=0,nom=document.querySelector('.p-cel'),puntos=[].slice.call(document.querySelectorAll('.puntos button'));
   function cambiar(i){i=(i+4)%4;if(i===act)return;act=i;
     document.getElementById('ejNombre').textContent=D[i][0];document.getElementById('ejPrecio').textContent=D[i][1];
